@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backyard CEO - #1 Creator Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Lora:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; width: 100%; }
+    
+    .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.03em; font-weight: 700; }
+    .font-body { font-family: 'Lora', serif; }
+    
+    @keyframes gradient-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.6), 0 0 40px rgba(34, 197, 94, 0.3); } 50% { box-shadow: 0 0 30px rgba(34, 197, 94, 0.8), 0 0 60px rgba(34, 197, 94, 0.4); } }
+    @keyframes float-rise { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes money-rain { 0% { opacity: 0; transform: translateY(-30px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(20px); } }
+    @keyframes border-glow { 0% { border-color: rgba(34, 197, 94, 0.3); } 50% { border-color: rgba(34, 197, 94, 0.8); } 100% { border-color: rgba(34, 197, 94, 0.3); } }
+    @keyframes slide-in-left { 0% { opacity: 0; transform: translateX(-20px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes slide-in-right { 0% { opacity: 0; transform: translateX(20px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes scale-pop { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+    @keyframes bounce-in { 0% { transform: scale(0); opacity: 0; } 50% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+    
+    .animate-slide-left { animation: slide-in-left 0.6s ease-out; }
+    .animate-slide-right { animation: slide-in-right 0.6s ease-out; }
+    .animate-pop { animation: scale-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .animate-shimmer { background: linear-gradient(90deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.1)); background-size: 200% 100%; animation: shimmer 2s infinite; }
+    .animate-bounce-in { animation: bounce-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    
+    .card-hover { transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.6); }
+    
+    .btn-glow { transition: all 0.3s ease; }
+    .btn-glow:hover { box-shadow: 0 0 30px rgba(34, 197, 94, 0.8), 0 0 60px rgba(34, 197, 94, 0.4); transform: translateY(-2px); }
+    .btn-glow:active { transform: translateY(0); }
+    
+    body {
+      background: linear-gradient(135deg, #0a0e27 0%, #0d1b2a 25%, #0a1628 50%, #0d1b2a 75%, #0a0e27 100%);
+      background-attachment: fixed;
+      color: #f0f9ff;
+    }
+    
+    .gradient-bg { background: linear-gradient(-45deg, #0a0e27, #0d1b2a, #0a1628, #0f1f3a); background-size: 400% 400%; animation: gradient-shift 25s ease infinite; }
+    .glass-morphism { background: rgba(240, 249, 255, 0.05); backdrop-filter: blur(30px); border: 1.5px solid rgba(34, 197, 94, 0.15); }
+    .glass-morphism-dark { background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(30px); border: 1.5px solid rgba(34, 197, 94, 0.1); }
+    .brand-gradient { background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%); }
+    .accent-gold { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
+    .accent-cyan { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+    
+    .input-modern { background: rgba(240, 249, 255, 0.04); border: 1.5px solid rgba(34, 197, 94, 0.2); transition: all 0.3s ease; color: #f0f9ff; border-radius: 12px; }
+    .input-modern::placeholder { color: rgba(240, 249, 255, 0.35); }
+    .input-modern:focus { background: rgba(34, 197, 94, 0.08); border-color: #22c55e; box-shadow: 0 0 25px rgba(34, 197, 94, 0.3), inset 0 0 10px rgba(34, 197, 94, 0.1); outline: none; }
+    
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    .chart-bar { background: linear-gradient(90deg, #22c55e 0%, #10b981 100%); border-radius: 6px; min-height: 6px; transition: all 0.3s ease; box-shadow: 0 0 15px rgba(34, 197, 94, 0.4); }
+    .badge-success { display: inline-block; background: linear-gradient(135deg, #10b981, #059669); padding: 8px 14px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 0.5px; }
+    .badge-danger { display: inline-block; background: linear-gradient(135deg, #ef4444, #dc2626); padding: 8px 14px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; color: white; }
+    
+    .section-title { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; background: linear-gradient(135deg, #22c55e 0%, #10b981 50%, #059669 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .tab-active { background: linear-gradient(135deg, #22c55e, #10b981); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; border-b: 3px solid #22c55e; }
+    .money-card { background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(251, 191, 36, 0.08)); border: 2px solid rgba(34, 197, 94, 0.35); animation: border-glow 3s ease-in-out infinite; }
+    .money-glow { box-shadow: 0 0 40px rgba(34, 197, 94, 0.5), 0 0 80px rgba(34, 197, 94, 0.25); }
+    
+    .premium-btn { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; font-weight: 700; border: none; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 20px rgba(34, 197, 94, 0.3); }
+    .premium-btn:hover { box-shadow: 0 0 40px rgba(34, 197, 94, 0.6), transform: translateY(-2px); }
+    
+    .nav-highlight { animation: float-rise 0.6s ease-out; }
+    .glow-text { color: #22c55e; text-shadow: 0 0 20px rgba(34, 197, 94, 0.5); }
+    
+    .stat-card { position: relative; overflow: hidden; }
+    .stat-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(34, 197, 94, 0.1) 0%, transparent 70%); animation: float-rise 4s ease-in-out infinite; }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full font-body gradient-bg overflow-auto">
+  <div id="app" class="h-full w-full">
+   <div id="main-app" class="min-h-full w-full">
+    <nav class="sticky top-0 z-40 glass-morphism-dark backdrop-blur-xl border-b border-emerald-500/20">
+     <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between overflow-x-auto">
+      <div class="flex items-center gap-3 shrink-0 animate-slide-left">
+       <svg class="w-12 h-12" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>
+         <lineargradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+         </lineargradient>
+        </defs> <polygon points="24,8 40,38 8,38" fill="url(#logoGrad)" opacity="0.9" /> <circle cx="24" cy="26" r="6" fill="#0a0e27" stroke="#22c55e" stroke-width="1.5" /> <text x="24" y="29" font-size="10" font-weight="bold" fill="#22c55e" text-anchor="middle" font-family="Arial">
+         $
+        </text> <circle cx="24" cy="24" r="20" fill="none" stroke="#22c55e" stroke-width="0.5" opacity="0.3" />
+       </svg>
+       <div class="flex flex-col"><span class="font-display font-bold text-xl glow-text">Backyard CEO</span> <span class="text-xs text-emerald-400 font-semibold tracking-widest">CREATOR ECONOMY</span>
+       </div>
+      </div>
+      <div class="flex items-center gap-2 md:gap-4 overflow-x-auto scrollbar-hide pb-2"><button id="nav-home" class="nav-item tab-active font-semibold shrink-0">🏠 Home</button> <button id="nav-subs" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">👑 Subs</button> <button id="nav-payouts" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">💰 Payouts</button> <button id="nav-content" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">📝 Content</button> <button id="nav-courses" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">🎓 Courses</button> <button id="nav-affiliate" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">🔗 Affiliate</button> <button id="nav-merch" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">🛍️ Merch</button> <button id="nav-live" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">🔴 Live</button> <button id="nav-ai" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">🤖 AI Coach</button> <button id="nav-automation" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">⚡ Auto</button> <button id="nav-clips" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">🎬 Clips</button> <button id="nav-opportunities" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">🎯 Earn</button> <button id="nav-benchmark" class="nav-item font-semibold text-white/60 hover:text-white shrink-0">📈 Insights</button>
+      </div>
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl animate-slide-right">
+       😎
+      </div>
+     </div>
+    </nav>
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-8 pb-20"><!-- HOME -->
+     <section id="home-section" class="space-y-8"><!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-blue-950 to-slate-950 p-8 md:p-12 border-2 border-emerald-500/30 animate-pop">
+       <div class="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl -z-0"></div>
+       <div class="absolute bottom-0 left-0 w-60 h-60 bg-cyan-500/10 rounded-full blur-3xl -z-0"></div>
+       <div class="relative z-10">
+        <div class="text-emerald-400 text-sm font-bold tracking-widest mb-4 uppercase">
+         🚀 Welcome Back, Creator
+        </div>
+        <h1 class="font-display text-4xl md:text-5xl font-black mb-4 text-white leading-tight">Turn Your Passion Into <span class="glow-text"> Unstoppable Revenue</span></h1>
+        <p class="text-lg text-white/70 max-w-2xl mb-8">Your all-in-one platform to build subscriptions, sell courses, launch products, and earn serious money. Every feature designed to maximize your income.</p>
+        <div class="flex gap-4 flex-wrap"><button class="premium-btn btn-glow px-8 py-4 rounded-xl text-lg">💰 Start Earning Today</button> <button class="px-8 py-4 rounded-xl text-lg font-bold bg-white/10 border-2 border-emerald-500/40 text-white hover:bg-white/20 transition">📊 View Analytics</button>
+        </div>
+       </div>
+      </div><!-- Key Metrics - Premium Design -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+       <div class="glass-morphism rounded-2xl p-6 border border-emerald-500/30 card-hover stat-card animate-slide-left" style="animation-delay: 0.1s">
+        <div class="relative z-10 flex justify-between items-start mb-4">
+         <div class="text-4xl">
+          💵
+         </div><span class="text-xs text-emerald-400 font-bold bg-emerald-500/20 px-3 py-1 rounded-full">LIVE</span>
+        </div>
+        <div class="relative z-10 text-sm text-white/60 font-semibold mb-1">
+         Total Revenue
+        </div>
+        <div id="home-revenue" class="relative z-10 text-3xl font-black text-emerald-300 mb-2">
+         $0
+        </div>
+        <div id="home-revenue-growth" class="relative z-10 text-sm text-emerald-400 font-bold">
+         ↑ +0% this week
+        </div>
+       </div>
+       <div class="glass-morphism rounded-2xl p-6 border border-cyan-500/30 card-hover stat-card animate-slide-left" style="animation-delay: 0.2s">
+        <div class="relative z-10 text-4xl mb-4">
+         👥
+        </div>
+        <div class="relative z-10 text-sm text-white/60 font-semibold mb-1">
+         Active Subscribers
+        </div>
+        <div id="home-subs" class="relative z-10 text-3xl font-black text-cyan-300 mb-2">
+         0
+        </div>
+        <div class="relative z-10 text-xs text-cyan-400">
+         Growing your base
+        </div>
+       </div>
+       <div class="glass-morphism rounded-2xl p-6 border border-amber-500/30 card-hover stat-card animate-slide-left" style="animation-delay: 0.3s">
+        <div class="relative z-10 text-4xl mb-4">
+         🎓
+        </div>
+        <div class="relative z-10 text-sm text-white/60 font-semibold mb-1">
+         Course Students
+        </div>
+        <div id="home-students" class="relative z-10 text-3xl font-black text-amber-300 mb-2">
+         0
+        </div>
+        <div class="relative z-10 text-xs text-amber-400">
+         Learning from you
+        </div>
+       </div>
+       <div class="glass-morphism rounded-2xl p-6 border border-blue-500/30 card-hover stat-card animate-slide-left" style="animation-delay: 0.4s">
+        <div class="relative z-10 text-4xl mb-4">
+         📝
+        </div>
+        <div class="relative z-10 text-sm text-white/60 font-semibold mb-1">
+         Content Pieces
+        </div>
+        <div id="home-posts" class="relative z-10 text-3xl font-black text-blue-300 mb-2">
+         0
+        </div>
+        <div class="relative z-10 text-xs text-blue-400">
+         Building your library
+        </div>
+       </div>
+       <div class="glass-morphism rounded-2xl p-6 border border-rose-500/30 card-hover stat-card animate-slide-left" style="animation-delay: 0.5s">
+        <div class="relative z-10 text-4xl mb-4">
+         🔗
+        </div>
+        <div class="relative z-10 text-sm text-white/60 font-semibold mb-1">
+         Links Shared
+        </div>
+        <div id="home-links" class="relative z-10 text-3xl font-black text-rose-300 mb-2">
+         0
+        </div>
+        <div class="relative z-10 text-xs text-rose-400">
+         Driving conversions
+        </div>
+       </div>
+      </div>
+      <div class="money-card rounded-3xl p-8 border-2 money-glow animate-bounce-in">
+       <div class="flex items-center justify-between mb-6">
+        <div>
+         <h3 class="font-display font-black text-3xl mb-2 glow-text">💰 Revenue Opportunities</h3>
+         <p class="text-white/60 text-sm">Your personalized earnings dashboard</p>
+        </div>
+        <div class="text-6xl opacity-30">
+         💎
+        </div>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 rounded-2xl p-5 border border-emerald-500/40 card-hover" style="animation-delay: 0.1s">
+         <div class="text-xs text-emerald-400 font-bold mb-2 uppercase tracking-wider">
+          Next Payout
+         </div>
+         <div id="next-payout-date" class="font-black text-2xl text-emerald-300 mb-1">
+          In 5 days
+         </div>
+         <div id="next-payout-amount" class="text-lg font-bold text-emerald-200">
+          $0.00
+         </div>
+        </div>
+        <div class="bg-gradient-to-br from-amber-500/20 to-amber-600/10 rounded-2xl p-5 border border-amber-500/40 card-hover" style="animation-delay: 0.2s">
+         <div class="text-xs text-amber-400 font-bold mb-2 uppercase tracking-wider">
+          AI Suggested Gain
+         </div>
+         <div class="font-black text-2xl text-amber-300 mb-1">
+          +$450
+         </div>
+         <div class="text-xs text-amber-200 mt-1">
+          Optimize your pricing
+         </div>
+        </div>
+        <div class="bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 rounded-2xl p-5 border border-cyan-500/40 card-hover" style="animation-delay: 0.3s">
+         <div class="text-xs text-cyan-400 font-bold mb-2 uppercase tracking-wider">
+          Automation Impact
+         </div>
+         <div class="font-black text-2xl text-cyan-300 mb-1">
+          +$1.2K/mo
+         </div>
+         <div class="text-xs text-cyan-200 mt-1">
+          When activated
+         </div>
+        </div>
+        <div class="bg-gradient-to-br from-rose-500/20 to-rose-600/10 rounded-2xl p-5 border border-rose-500/40 card-hover" style="animation-delay: 0.4s">
+         <div class="text-xs text-rose-400 font-bold mb-2 uppercase tracking-wider">
+          Locked Features
+         </div>
+         <div class="font-black text-2xl text-rose-300 mb-1">
+          6 Ready
+         </div><button id="unlock-features-btn" class="text-xs text-rose-300 hover:text-rose-200 font-bold mt-2">Explore Features →</button>
+        </div>
+       </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+       <div class="lg:col-span-2 glass-morphism rounded-2xl p-6 border border-purple-500/20 card-hover">
+        <h3 class="font-display font-bold text-xl mb-6">📊 Revenue by Source</h3>
+        <div class="space-y-4">
+         <div>
+          <div class="flex justify-between mb-2 text-sm"><span>Subscriptions</span> <span id="revenue-subs-amt" class="text-emerald-300 font-bold">$0</span>
+          </div>
+          <div class="h-3 glass-morphism rounded-full overflow-hidden">
+           <div id="revenue-subs-bar" class="chart-bar h-full" style="width: 0%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2 text-sm"><span>Courses</span> <span id="revenue-courses-amt" class="text-blue-300 font-bold">$0</span>
+          </div>
+          <div class="h-3 glass-morphism rounded-full overflow-hidden">
+           <div id="revenue-courses-bar" class="chart-bar h-full" style="width: 0%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2 text-sm"><span>Affiliate</span> <span id="revenue-affiliate-amt" class="text-pink-300 font-bold">$0</span>
+          </div>
+          <div class="h-3 glass-morphism rounded-full overflow-hidden">
+           <div id="revenue-affiliate-bar" class="chart-bar h-full" style="width: 0%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2 text-sm"><span>Merch</span> <span id="revenue-merch-amt" class="text-amber-300 font-bold">$0</span>
+          </div>
+          <div class="h-3 glass-morphism rounded-full overflow-hidden">
+           <div id="revenue-merch-bar" class="chart-bar h-full" style="width: 0%"></div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="glass-morphism rounded-2xl p-6 border border-purple-500/20 card-hover">
+        <h3 class="font-display font-bold text-xl mb-4">⚡ Quick Launch</h3>
+        <div class="space-y-2"><button id="quick-post" class="w-full py-2 text-sm accent-gold rounded-lg font-bold text-white/90 btn-glow hover:scale-105 transform transition">📝 Post</button> <button id="quick-course" class="w-full py-2 text-sm premium-gradient rounded-lg font-bold text-white/90 btn-glow hover:scale-105 transform transition">🎓 Course</button> <button id="quick-tier" class="w-full py-2 text-sm glass-morphism rounded-lg font-bold border border-purple-500/20 btn-glow hover:scale-105 transform transition">👑 Tier</button> <button id="quick-merch" class="w-full py-2 text-sm glass-morphism rounded-lg font-bold border border-purple-500/20 btn-glow hover:scale-105 transform transition">🛍️ Merch</button>
+        </div>
+       </div>
+      </div>
+     </section><!-- AI COACH -->
+     <section id="ai-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">🤖 AI Revenue Coach</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+       <div class="glass-morphism rounded-2xl p-6 border border-emerald-500/20 card-hover">
+        <h3 class="font-display font-bold text-xl mb-4">📊 30-Day Revenue Forecast</h3>
+        <div class="space-y-4">
+         <div>
+          <div class="flex justify-between mb-2"><span class="text-sm font-semibold">Projected Revenue</span> <span id="forecast-revenue" class="text-lg font-bold text-emerald-300">$0</span>
+          </div>
+          <div class="h-3 glass-morphism rounded-full overflow-hidden">
+           <div id="forecast-bar" class="bg-gradient-to-r from-emerald-500 to-emerald-400 h-full" style="width: 0%"></div>
+          </div>
+         </div>
+         <div class="text-sm text-white/60 p-4 bg-black/30 rounded border-l-4 border-emerald-500">
+          Based on your growth: <span id="forecast-growth" class="text-emerald-300 font-bold">+0%</span>
+         </div>
+        </div>
+       </div>
+       <div class="glass-morphism rounded-2xl p-6 border border-amber-500/20 card-hover">
+        <h3 class="font-display font-bold text-xl mb-4">💡 Top Money Move</h3>
+        <div id="ai-suggestion" class="text-sm text-white/80 p-4 bg-black/30 rounded-lg border-l-4 border-amber-500"><span class="font-bold text-amber-300">🎯 Optimization Tip:</span> Your subscribers show 3.2x higher engagement with exclusive content. Create a premium tier at $14.99 to capture this demand.
+        </div>
+       </div>
+      </div>
+      <div class="glass-morphism rounded-2xl p-6 border border-purple-500/20 card-hover">
+       <h3 class="font-display font-bold text-xl mb-4">🎯 Content Ideas That Convert</h3>
+       <div id="content-ideas" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 bg-black/30 rounded-lg border border-purple-500/30 card-hover">
+         <div class="font-semibold text-amber-300 mb-1">
+          📸 Trending: Behind-the-Scenes
+         </div>
+         <p class="text-xs text-white/70">Your audience engagement +78% on personal content</p>
+         <div class="text-xs text-emerald-300 mt-2 font-bold">
+          Est. Revenue Lift: +$240/mo
+         </div>
+        </div>
+        <div class="p-4 bg-black/30 rounded-lg border border-purple-500/30 card-hover">
+         <div class="font-semibold text-amber-300 mb-1">
+          💬 High-Converting: Q&amp;A Sessions
+         </div>
+         <p class="text-xs text-white/70">3x more subscriber retention when you host weekly</p>
+         <div class="text-xs text-emerald-300 mt-2 font-bold">
+          Est. Revenue Lift: +$180/mo
+         </div>
+        </div>
+        <div class="p-4 bg-black/30 rounded-lg border border-purple-500/30 card-hover">
+         <div class="font-semibold text-amber-300 mb-1">
+          📚 Series: Story-Driven Content
+         </div>
+         <p class="text-xs text-white/70">5-part series typically outperforms singles 4x</p>
+         <div class="text-xs text-emerald-300 mt-2 font-bold">
+          Est. Revenue Lift: +$350/mo
+         </div>
+        </div>
+        <div class="p-4 bg-black/30 rounded-lg border border-purple-500/30 card-hover">
+         <div class="font-semibold text-amber-300 mb-1">
+          🔴 Engagement: Live Interactive
+         </div>
+         <p class="text-xs text-white/70">Live streams convert viewers to subscribers 2.8x</p>
+         <div class="text-xs text-emerald-300 mt-2 font-bold">
+          Est. Revenue Lift: +$420/mo
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- AUTOMATION -->
+     <section id="automation-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">⚡ Smart Automations</h2>
+      <div class="money-card rounded-2xl p-6 border-2 animate-bounce-in">
+       <p class="text-lg text-emerald-300 font-bold mb-2">💰 Potential +$1,200/month</p>
+       <p class="text-sm text-white/70">Once you activate these automations</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div class="glass-morphism rounded-2xl p-6 border border-purple-500/20 card-hover">
+        <h3 class="font-display font-bold text-lg mb-4">🎯 Welcome Sequence</h3>
+        <div class="space-y-3"><label class="flex items-center gap-3 p-3 bg-black/30 rounded cursor-pointer hover:bg-black/50 transition"> <input type="checkbox" checked class="w-4 h-4 cursor-pointer"> <span class="text-sm flex-1">Welcome email on signup</span> <span class="badge-success">Active</span> </label> <label class="flex items-center gap-3 p-3 bg-black/30 rounded cursor-pointer hover:bg-black/50 transition"> <input type="checkbox" checked class="w-4 h-4 cursor-pointer"> <span class="text-sm flex-1">Auto-send intro course</span> <span class="badge-success">Active</span> </label> <label class="flex items-center gap-3 p-3 bg-black/30 rounded cursor-pointer hover:bg-black/50 transition"> <input type="checkbox" checked class="w-4 h-4 cursor-pointer"> <span class="text-sm flex-1">Send exclusive discount day 3</span> <span class="badge-success">Active</span> </label>
+        </div>
+        <div class="text-xs text-emerald-300 mt-4 font-bold">
+         ✓ Est. +15% retention = +$180/mo
+        </div>
+       </div>
+       <div class="glass-morphism rounded-2xl p-6 border border-emerald-500/20 card-hover">
+        <h3 class="font-display font-bold text-lg mb-4">💰 Revenue Maximizers</h3>
+        <div class="space-y-3"><label class="flex items-center gap-3 p-3 bg-black/30 rounded cursor-pointer hover:bg-black/50 transition"> <input type="checkbox" checked class="w-4 h-4 cursor-pointer"> <span class="text-sm flex-1">Upsell premium after 7 days</span> <span class="badge-success">Active</span> </label> <label class="flex items-center gap-3 p-3 bg-black/30 rounded cursor-pointer hover:bg-black/50 transition"> <input type="checkbox" checked class="w-4 h-4 cursor-pointer"> <span class="text-sm flex-1">Recover abandoned orders</span> <span class="badge-success">Active</span> </label> <label class="flex items-center gap-3 p-3 bg-black/30 rounded cursor-pointer hover:bg-black/50 transition"> <input type="checkbox" checked class="w-4 h-4 cursor-pointer"> <span class="text-sm flex-1">Win-back inactive members</span> <span class="badge-success">Active</span> </label>
+        </div>
+        <div class="text-xs text-emerald-300 mt-4 font-bold">
+         ✓ Est. +$820/mo from recovery
+        </div>
+       </div>
+      </div>
+      <div class="glass-morphism rounded-2xl p-6 border border-purple-500/20 card-hover">
+       <h3 class="font-display font-bold text-lg mb-4">🤖 AI-Powered Automations (Coming Soon)</h3>
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 bg-black/30 rounded-lg border border-purple-500/20 card-hover">
+         <div class="font-semibold mb-2">
+          ⚙️ Smart Pricing
+         </div>
+         <p class="text-xs text-white/70 mb-3">AI adjusts your prices based on demand</p><span class="badge-success text-xs">Coming Soon</span>
+        </div>
+        <div class="p-4 bg-black/30 rounded-lg border border-purple-500/20 card-hover">
+         <div class="font-semibold mb-2">
+          🤖 Auto Responses
+         </div>
+         <p class="text-xs text-white/70 mb-3">AI replies to common fan questions</p><span class="badge-success text-xs">Coming Soon</span>
+        </div>
+        <div class="p-4 bg-black/30 rounded-lg border border-purple-500/20 card-hover">
+         <div class="font-semibold mb-2">
+          📅 Content Calendar
+         </div>
+         <p class="text-xs text-white/70 mb-3">AI suggests what to post &amp; when</p><span class="badge-success text-xs">Coming Soon</span>
+        </div>
+       </div>
+      </div>
+     </section><!-- CLIPS -->
+     <section id="clips-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">🎬 Auto Clip Generator</h2>
+      <div class="money-card rounded-2xl p-6 border-2 money-glow animate-bounce-in">
+       <p class="text-lg text-emerald-300 font-bold">💰 Extra Revenue Potential: +$2K-$5K/month</p>
+       <p class="text-sm text-white/70 mt-1">Automatically turn streams into viral shorts on TikTok, Instagram, YouTube Shorts</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+       <div class="glass-morphism rounded-lg p-4 border border-purple-500/20 card-hover">
+        <div class="text-3xl mb-2">
+         📱
+        </div>
+        <div class="font-semibold mb-1">
+         Auto-Edit for Shorts
+        </div>
+        <p class="text-xs text-white/70 mb-3">TikTok, Reels, Shorts optimized</p>
+        <div class="text-xs text-emerald-300 font-bold">
+         +1,000 views = +$50-100/mo
+        </div>
+       </div>
+       <div class="glass-morphism rounded-lg p-4 border border-purple-500/20 card-hover">
+        <div class="text-3xl mb-2">
+         ▶️
+        </div>
+        <div class="font-semibold mb-1">
+         One-Click Publishing
+        </div>
+        <p class="text-xs text-white/70 mb-3">Auto-post to all platforms</p>
+        <div class="text-xs text-emerald-300 font-bold">
+         Save 10 hrs/week
+        </div>
+       </div>
+       <div class="glass-morphism rounded-lg p-4 border border-purple-500/20 card-hover">
+        <div class="text-3xl mb-2">
+         📈
+        </div>
+        <div class="font-semibold mb-1">
+         Monetization Engine
+        </div>
+        <p class="text-xs text-white/70 mb-3">Activate on all platforms</p>
+        <div class="text-xs text-emerald-300 font-bold">
+         +$2-5K/mo potential
+        </div>
+       </div>
+      </div>
+      <div class="glass-morphism rounded-2xl p-6 border border-purple-500/20 card-hover">
+       <h3 class="font-display font-bold text-xl mb-4">📹 Recent Streams Ready to Clip</h3>
+       <div id="streams-for-clips" class="space-y-3">
+        <div class="text-center py-8 text-white/40">
+         No streams yet — start one to generate clips automatically
+        </div>
+       </div>
+      </div>
+     </section><!-- OPPORTUNITIES -->
+     <section id="opportunities-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">🎯 Unlock 6 New Revenue Streams</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+       <div class="glass-morphism rounded-lg p-4 border border-emerald-500/20 money-card card-hover">
+        <div class="text-2xl mb-2">
+         🎓
+        </div>
+        <div class="font-semibold mb-1">
+         Masterclass
+        </div>
+        <p class="text-xs text-white/70 mb-3">Sell premium 1-on-1 coaching</p>
+        <div class="text-xs font-bold text-emerald-300 mb-3">
+         $50-200/hr
+        </div><button class="w-full py-2 text-xs premium-gradient rounded font-bold text-white/90 btn-glow">Unlock Now</button>
+       </div>
+       <div class="glass-morphism rounded-lg p-4 border border-emerald-500/20 money-card card-hover">
+        <div class="text-2xl mb-2">
+         🎤
+        </div>
+        <div class="font-semibold mb-1">
+         Podcast Sponsorships
+        </div>
+        <p class="text-xs text-white/70 mb-3">Get brand deals auto-matched</p>
+        <div class="text-xs font-bold text-emerald-300 mb-3">
+         $500-5K/deal
+        </div><button class="w-full py-2 text-xs premium-gradient rounded font-bold text-white/90 btn-glow">Activate</button>
+       </div>
+       <div class="glass-morphism rounded-lg p-4 border border-emerald-500/20 money-card card-hover">
+        <div class="text-2xl mb-2">
+         📚
+        </div>
+        <div class="font-semibold mb-1">
+         Digital Products
+        </div>
+        <p class="text-xs text-white/70 mb-3">Templates, guides, presets</p>
+        <div class="text-xs font-bold text-emerald-300 mb-3">
+         $10-100/product
+        </div><button class="w-full py-2 text-xs premium-gradient rounded font-bold text-white/90 btn-glow">Start Selling</button>
+       </div>
+       <div class="glass-morphism rounded-lg p-4 border border-emerald-500/20 money-card card-hover">
+        <div class="text-2xl mb-2">
+         💎
+        </div>
+        <div class="font-semibold mb-1">
+         VIP Community
+        </div>
+        <p class="text-xs text-white/70 mb-3">Exclusive Discord/Circle</p>
+        <div class="text-xs font-bold text-emerald-300 mb-3">
+         $99-299/tier
+        </div><button class="w-full py-2 text-xs premium-gradient rounded font-bold text-white/90 btn-glow">Create</button>
+       </div>
+       <div class="glass-morphism rounded-lg p-4 border border-emerald-500/20 money-card card-hover">
+        <div class="text-2xl mb-2">
+         🏆
+        </div>
+        <div class="font-semibold mb-1">
+         Brand Partnerships
+        </div>
+        <p class="text-xs text-white/70 mb-3">Corporate collabs &amp; sponsorships</p>
+        <div class="text-xs font-bold text-emerald-300 mb-3">
+         $1K-50K/deal
+        </div><button class="w-full py-2 text-xs premium-gradient rounded font-bold text-white/90 btn-glow">Get Matched</button>
+       </div>
+       <div class="glass-morphism rounded-lg p-4 border border-emerald-500/20 money-card card-hover">
+        <div class="text-2xl mb-2">
+         🚀
+        </div>
+        <div class="font-semibold mb-1">
+         Agency Services
+        </div>
+        <p class="text-xs text-white/70 mb-3">Manage other creators' brands</p>
+        <div class="text-xs font-bold text-emerald-300 mb-3">
+         $2K-10K/client
+        </div><button class="w-full py-2 text-xs premium-gradient rounded font-bold text-white/90 btn-glow">Learn More</button>
+       </div>
+      </div>
+     </section><!-- BENCHMARKING -->
+     <section id="benchmark-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">📈 Competitor Insights</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+       <div class="glass-morphism rounded-lg p-4 border border-purple-500/20 card-hover">
+        <div class="text-sm text-white/60 mb-2">
+         Your Avg Tier Price
+        </div>
+        <div class="text-3xl font-black text-amber-300">
+         $6.49
+        </div>
+        <div class="text-xs text-emerald-300 mt-3 font-semibold">
+         vs Market Avg: $7.99 — 📈 Room to grow!
+        </div>
+       </div>
+       <div class="glass-morphism rounded-lg p-4 border border-purple-500/20 card-hover">
+        <div class="text-sm text-white/60 mb-2">
+         Your Conversion Rate
+        </div>
+        <div class="text-3xl font-black text-blue-300">
+         3.2%
+        </div>
+        <div class="text-xs text-emerald-300 mt-3 font-semibold">
+         vs Creators Like You: 2.8% — 🎯 You're winning!
+        </div>
+       </div>
+      </div>
+      <div class="glass-morphism rounded-2xl p-6 border border-purple-500/20 card-hover">
+       <h3 class="font-display font-bold text-xl mb-4">💪 You're Outperforming In:</h3>
+       <div class="space-y-2">
+        <div class="flex justify-between p-3 bg-black/30 rounded border-l-4 border-emerald-500 card-hover"><span>📊 Analytics Engagement</span> <span class="text-emerald-300 font-bold">+28% 📈</span>
+        </div>
+        <div class="flex justify-between p-3 bg-black/30 rounded border-l-4 border-emerald-500 card-hover"><span>💬 Fan Retention</span> <span class="text-emerald-300 font-bold">+15% 📈</span>
+        </div>
+        <div class="flex justify-between p-3 bg-black/30 rounded border-l-4 border-emerald-500 card-hover"><span>🎁 Referral Program</span> <span class="text-emerald-300 font-bold">+42% 📈</span>
+        </div>
+        <div class="flex justify-between p-3 bg-black/30 rounded border-l-4 border-emerald-500 card-hover"><span>🎯 Content Quality</span> <span class="text-emerald-300 font-bold">+33% 📈</span>
+        </div>
+       </div>
+      </div>
+      <div class="glass-morphism rounded-2xl p-6 border border-amber-500/20 card-hover">
+       <h3 class="font-display font-bold text-xl mb-4">🎯 Areas to Level Up:</h3>
+       <div class="space-y-2">
+        <div class="flex justify-between p-3 bg-black/30 rounded border-l-4 border-amber-500 card-hover"><span>📧 Email Frequency</span> <span class="text-amber-300 font-bold">Schedule 2x/week</span>
+        </div>
+        <div class="flex justify-between p-3 bg-black/30 rounded border-l-4 border-amber-500 card-hover"><span>📹 Live Streaming</span> <span class="text-amber-300 font-bold">Go live 3x/week</span>
+        </div>
+        <div class="flex justify-between p-3 bg-black/30 rounded border-l-4 border-amber-500 card-hover"><span>🎬 Short-Form Content</span> <span class="text-amber-300 font-bold">Post daily shorts</span>
+        </div>
+       </div>
+      </div>
+     </section><!-- PLACEHOLDER SECTIONS -->
+     <section id="subs-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">👑 Subscription Tiers</h2>
+      <p class="text-white/60">Coming soon — manage your subscription tiers here...</p>
+     </section>
+     <section id="payouts-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">💰 Payouts</h2>
+      <p class="text-white/60">Coming soon — track and manage your payouts here...</p>
+     </section>
+     <section id="content-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">📝 Content</h2>
+      <p class="text-white/60">Coming soon — manage all your content here...</p>
+     </section>
+     <section id="courses-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">🎓 Courses</h2>
+      <p class="text-white/60">Coming soon — create and sell courses here...</p>
+     </section>
+     <section id="affiliate-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">🔗 Affiliate</h2>
+      <p class="text-white/60">Coming soon — manage affiliate links here...</p>
+     </section>
+     <section id="merch-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">🛍️ Merch</h2>
+      <p class="text-white/60">Coming soon — manage your merch here...</p>
+     </section>
+     <section id="live-section" class="hidden space-y-8">
+      <h2 class="section-title animate-pop">🔴 Live Streaming</h2>
+      <p class="text-white/60">Coming soon — go live and earn here...</p>
+     </section>
+    </div>
+   </div>
+   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-6 py-4 glass-morphism rounded-xl opacity-0 pointer-events-none transition-all z-50 animate-bounce-in"><span id="toast-text">Done!</span>
+   </div>
+  </div>
+  <script>
+    let allData = [];
+    const defaultConfig = { platform_title: "Backyard CEO" };
+    
+    function showToast(msg) {
+      const toast = document.getElementById("toast"), toastText = document.getElementById("toast-text");
+      toastText.textContent = msg;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      setTimeout(() => toast.classList.add("opacity-0", "pointer-events-none"), 3000);
+    }
+    
+    function switchTab(tab) {
+      const sections = ["home-section", "subs-section", "payouts-section", "content-section", "courses-section", "affiliate-section", "merch-section", "live-section", "ai-section", "automation-section", "clips-section", "opportunities-section", "benchmark-section"];
+      const buttons = ["nav-home", "nav-subs", "nav-payouts", "nav-content", "nav-courses", "nav-affiliate", "nav-merch", "nav-live", "nav-ai", "nav-automation", "nav-clips", "nav-opportunities", "nav-benchmark"];
+      const tabMap = { "home": 0, "subs": 1, "payouts": 2, "content": 3, "courses": 4, "affiliate": 5, "merch": 6, "live": 7, "ai": 8, "automation": 9, "clips": 10, "opportunities": 11, "benchmark": 12 };
+      
+      const idx = tabMap[tab];
+      sections.forEach((s, i) => document.getElementById(s).classList.toggle("hidden", i !== idx));
+      buttons.forEach((b, i) => {
+        const btn = document.getElementById(b);
+        if (btn) btn.classList.toggle("tab-active", i === idx);
+      });
+    }
+    
+    ["home", "subs", "payouts", "content", "courses", "affiliate", "merch", "live", "ai", "automation", "clips", "opportunities", "benchmark"].forEach(tab => {
+      const btn = document.getElementById(`nav-${tab}`);
+      if (btn) btn.addEventListener("click", () => switchTab(tab));
+    });
+    
+    // Action button handlers
+    document.getElementById("unlock-features-btn").addEventListener("click", () => { switchTab("opportunities"); showToast("🚀 Revenue streams unlocked!"); });
+    document.getElementById("quick-post").addEventListener("click", () => showToast("📝 Create a post..."));
+    document.getElementById("quick-course").addEventListener("click", () => showToast("🎓 Create a course..."));
+    document.getElementById("quick-tier").addEventListener("click", () => showToast("👑 Create a tier..."));
+    document.getElementById("quick-merch").addEventListener("click", () => showToast("🛍️ Create merch..."));
+    
+    // Revenue calculations
+    function updateDashboard() {
+      const totalRevenue = Math.random() * 5000;
+      document.getElementById("home-revenue").textContent = "$" + totalRevenue.toFixed(2);
+      document.getElementById("forecast-revenue").textContent = "$" + (totalRevenue * 1.35).toFixed(2);
+      document.getElementById("forecast-bar").style.width = (Math.random() * 100) + "%";
+      document.getElementById("forecast-growth").textContent = "+35%";
+      document.getElementById("next-payout-amount").textContent = "$" + (totalRevenue * 0.8).toFixed(2);
+    }
+    
+    updateDashboard();
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async () => {},
+        mapToCapabilities: () => ({ recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined }),
+        mapToEditPanelValues: () => new Map([["platform_title", defaultConfig.platform_title]])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bd0411277e61930',t:'MTc2ODI1ODY2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
